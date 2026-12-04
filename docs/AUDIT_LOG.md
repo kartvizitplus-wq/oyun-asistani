@@ -187,3 +187,10 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 - New panel button "Copy league link": the table (top 30 for week/month/year/season, champions, league name, sponsor name, prize texts) is compressed into the link hash: `/<lang>/chat-reads/#lig=…`.
 - Opening the link shows the table inside the existing Chat Reads game box with tabs, "Read it yourself" and "Start your own league" buttons. No new URL, no server storage, hash is not indexed (no SEO impact).
 - Shared names and texts pass the same word filter as the stream; logos are not shown in shared links; a note says the streamer shared it and PickRadar does not verify results.
+
+## 2026-12-04 · Chat Reads LIVE: gift goal, supporters, big-gift moments
+- Additive, game-only change; no titles, URLs or site structure touched. Goal bar is off by default.
+- Gift ladder (fixed, shown in the legend): any gift 3 words, 5+ coins 5 words, 99+ rest of the sentence, 299+ 30 s speed reading (each comment opens one extra word), 999+ turns the page. Thresholds editable (0 = off). Gifts now jump over hidden box words instead of stopping at them; boxes still open only by comment.
+- Gift goal bar ("kasa"): gifts fill a shared bar; each goal unlocks a promise the streamer writes (e.g. read in a whisper); `[box 3]` drops hidden boxes. 3/5-minute countdown buttons; reaching the goal in time adds 3 boxes. Reset button. Saved only with a real connection.
+- Supporters strip: top 3 gifters of this stream by name (thanks only). Big gifts show a 4-second centre card with sound.
+- Policy: gifts still give no league points; nothing is paid out or raffled; panel text tells streamers not to promise money, coins or gifts in return.
