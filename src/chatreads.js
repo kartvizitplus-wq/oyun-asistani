@@ -1121,8 +1121,12 @@ ${KINDS.map(k => `<div class="lv-src" data-row="${k}" style="flex-wrap:wrap"><sp
   const wl = async () => { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch (e) { } };
   wl(); document.addEventListener('visibilitychange', wl);
   const tip = el('div', 'cr-tip', esc(LV.tapFs)); host.appendChild(tip);
-  global.addEventListener('pointerdown', () => { tip.remove(); const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; try { f && f.call(d); } catch (e) { } wl(); }, { once: true });
-  setTimeout(() => tip.remove(), 9000);
+  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const showTip = () => { if (isFs()) return; tip.style.display = ''; clearTimeout(tip.t); tip.t = setTimeout(() => { tip.style.display = 'none'; }, 9000); };
+  // every tap works while not full screen: switching to the TikTok app and back leaves full screen
+  global.addEventListener('pointerdown', () => { tip.style.display = 'none'; wl(); if (isFs()) return; const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; try { const r = f && f.call(d, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => { }); } catch (e) { } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') showTip(); });
+  showTip();
  }
  /* Euler Stream (TikTok from a phone, no computer): the creator's own key, kept only on their device */
  function euConnect(gen) {
