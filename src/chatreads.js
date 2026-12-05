@@ -601,7 +601,7 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
  const MUS = { on: false, g: null, t: 0, k: 0, timer: null, rev: null };
  const mf = n => 440 * Math.pow(2, (n - 69) / 12);
  const MCH = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 64]]; // Am7 Fmaj7 Cmaj7 G6
- function musGain() { return (clamp(+CFG.musV || 0, 0, 100) / 100) * .32; }
+ function musGain() { return (clamp(+CFG.musV || 0, 0, 100) / 100) * .6; }
  function musStart() {
   if (MUS.on || muted || !CFG.music) return;
   try {
