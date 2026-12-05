@@ -567,7 +567,9 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
  }
  function resize() {
   const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
-  const u = live ? Math.min(W / 540, H / 960) : clamp(Math.min(W / 640, H / 560), .72, 1.25);
+  const land = live && W > H * 1.15; // landscape stream (phone turned sideways, TikTok landscape LIVE, 16:9 OBS)
+  host.classList.toggle('land', land);
+  const u = land ? Math.min(W / 960, H / 540) : live ? Math.min(W / 540, H / 960) : clamp(Math.min(W / 640, H / 560), .72, 1.25);
   host.style.fontSize = (16 * u).toFixed(2) + 'px';
   if (live) { const on = !!(CFG.lg && lv && lv.lg), fs = 16 * u, w = Math.max(11.4 * fs, .24 * W); host.style.paddingRight = on ? (w + 1.3 * fs).toFixed(1) + 'px' : ''; if (on) lv.lg.style.width = w.toFixed(1) + 'px'; }
   fit();
@@ -813,6 +815,7 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
 .cr-hero b{font:600 1.5em 'Lora',Georgia,serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cr-hero span{font:800 1.25em system-ui,sans-serif;color:#e9b44c;letter-spacing:.03em}
 .cr-hero small{font:700 .9em system-ui,sans-serif;color:#f5d28a}
+.cr.land .cr-leg .g{display:none}.cr.land .cr-leg{padding:.35em .6em}.cr.land .cr-ks .ku{display:none}
 .cr-lg{position:absolute;top:.8em;right:.8em;bottom:.8em;z-index:2;display:flex;flex-direction:column;gap:.35em;padding:.55em .5em;border-radius:.6em;background:rgba(10,8,6,.8);box-shadow:0 0 0 .1em rgba(233,180,76,.35);color:#f5ead6;font:700 .78em/1.25 system-ui,sans-serif;overflow:hidden}
 .cr-lg .hd{flex:none;text-align:center}
 .cr-lg .nm{font:600 1.5em/1.1 'Lora',Georgia,serif;color:#f5ead6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}

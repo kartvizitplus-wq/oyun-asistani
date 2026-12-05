@@ -209,3 +209,6 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 ## 2026-12-05 · Chat Reads LIVE: soft reading music + long public-domain Turkish books
 - Additive, game-only. Optional "🎵 soft reading music" (off by default): generated live in the browser with Web Audio (slow pad + piano, A minor/C major), volume slider; nothing recorded or licensed.
 - Two longer Turkish books, fetched only when chosen: `/books/kurk-mantolu-madonna.json` (Sabahattin Ali, 1943 first-edition text from Vikikaynak; author died 1948 → public domain in Turkey since 2019) and `/books/omer-seyfettin.json` (18 stories; author died 1920). Texts taken from the public-domain Vikikaynak transcriptions (source revision links kept in each file). JSON files, not HTML pages: no new indexable pages, no sitemap change.
+
+## 2026-12-05 · Chat Reads LIVE: landscape stream layout
+- When the stream view is wider than tall (phone turned sideways for TikTok's landscape mobile-game LIVE, or a 16:9 OBS source), the game scales to the width and hides the long legend so the page and the league table fill the frame. Portrait is unchanged.
