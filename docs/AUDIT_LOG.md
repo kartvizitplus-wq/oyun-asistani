@@ -205,3 +205,7 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 
 ## 2026-12-05 · Chat Reads LIVE: built-in Turkish book (Nasreddin Hoca)
 - Additive. Panel button "📚 Nasreddin Hoca" (Turkish UI) and `cfg.book = 'hoca'` load ten classic Nasreddin Hoca tales retold in our own words (folk tradition, no copyrighted text). Progress is remembered per book.
+
+## 2026-12-05 · Chat Reads LIVE: soft reading music + long public-domain Turkish books
+- Additive, game-only. Optional "🎵 soft reading music" (off by default): generated live in the browser with Web Audio (slow pad + piano, A minor/C major), volume slider; nothing recorded or licensed.
+- Two longer Turkish books, fetched only when chosen: `/books/kurk-mantolu-madonna.json` (Sabahattin Ali, 1943 first-edition text from Vikikaynak; author died 1948 → public domain in Turkey since 2019) and `/books/omer-seyfettin.json` (18 stories; author died 1920). Texts taken from the public-domain Vikikaynak transcriptions (source revision links kept in each file). JSON files, not HTML pages: no new indexable pages, no sitemap change.
