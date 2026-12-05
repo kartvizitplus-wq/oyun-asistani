@@ -68,6 +68,8 @@ function mount(host, opts) {
  };
  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+ // a ready-made Turkish book for streams: classic Nasreddin Hoca tales, retold in our own words (folk tradition)
+ const HOCA = { title: 'Nasreddin Hoca Fıkraları', author: 'Halk anlatısı · PickRadar derlemesi', text: "Göle Maya Çalmak\n\nNasreddin Hoca bir gün elinde bir kâse yoğurtla göl kıyısına gitmiş. Çömelmiş, kaşık kaşık yoğurdu göle çalmaya başlamış. Oradan geçen bir köylü şaşkın şaşkın sormuş: “Hocam, ne yapıyorsun?” “Göle maya çalıyorum.” “Aman Hocam, hiç göl maya tutar mı?” Hoca kaşığı bir daha daldırmış: “Ya tutarsa!”\n\nKazan Doğurdu\n\nHoca bir gün komşusundan büyük bir kazan ödünç almış. Geri götürürken içine küçük bir tencere koymuş. Komşu şaşırmış: “Hocam, bu tencere ne?” “Senin kazan doğurdu, yavrusu da senin hakkın.” Komşu sevinçle ikisini de almış. Aradan zaman geçmiş, Hoca kazanı yine istemiş ama bu sefer hiç getirmemiş. Komşu kapıya dayanmış: “Hocam, kazanım nerede?” “Başın sağ olsun, kazan öldü.” “Kazan ölür mü hiç?” Hoca gülümsemiş: “Doğurduğuna inandın da öldüğüne neden inanmıyorsun?”\n\nYe Kürküm Ye\n\nHoca bir gün eski kıyafetleriyle bir düğüne gitmiş. Kimse yüzüne bakmamış, bir kâse çorba bile ikram etmemiş. Hoca sessizce evine dönmüş, en güzel kürkünü giyip geri gelmiş. Bu sefer herkes ayağa kalkmış, onu baş köşeye oturtmuş. Çorba gelince Hoca kürkünün yenini kâseye daldırmış: “Ye kürküm ye! Bu ikram bana değil, sana.”\n\nDünyanın Ortası\n\nBir gün köyün meraklıları Hoca'yı sınamak istemiş: “Hocam, dünyanın ortası neresidir?” Hoca eşeğinin ön ayağının bastığı yeri göstermiş: “Tam burası!” “Nereden bildin?” “İnanmıyorsanız ölçün; bir eksik ya da fazla çıkarsa gelip bana söyleyin.”\n\nEşeğe Ters Binmek\n\nHoca bir gün eşeğine ters binmiş, öğrencileri de arkasından yürüyormuş. Yoldan geçenler gülmüş: “Hocam, eşeğe neden ters bindin?” Hoca hiç bozulmamış: “Düz binsem öğrencilerime sırtımı dönmüş olurum. Onlar önüme geçse bu kez onlar bana sırt döner. Böylesi hem bana hem onlara saygı.”\n\nSen de Haklısın\n\nHoca kadılık yaptığı günlerde iki kişi kavga ederek gelmiş. Birincisi derdini anlatmış; Hoca dinlemiş: “Haklısın.” İkincisi de derdini anlatmış; Hoca yine dinlemiş: “Sen de haklısın.” Kenarda duran karısı dayanamamış: “Efendi, ikisi birden haklı olur mu?” Hoca bir süre düşünmüş: “Hanım, sen de haklısın.”\n\nEşek Evde Yok\n\nKomşusu bir gün eşeğini ödünç istemeye gelmiş. Hoca vermek istemediği için: “Eşek evde yok, değirmene gitti.” demiş. Tam o sırada ahırdan eşek anırmış. Komşu kaşlarını çatmış: “Hocam, eşek içeride anırıyor!” Hoca kızmış: “Sen benim sakalıma inanmıyorsun da eşeğin sesine mi inanıyorsun?”\n\nBindiği Dalı Kesmek\n\nHoca bir gün ağaca çıkmış, oturduğu dalı kesmeye başlamış. Aşağıdan geçen biri seslenmiş: “Hocam, o dalı kesersen düşersin!” Hoca aldırmamış, kesmeye devam etmiş. Dal kopmuş, Hoca da yere düşmüş. Toparlanır toparlanmaz adamın peşinden koşmuş: “Madem düşeceğimi bildin, ne zaman öleceğimi de sen bilirsin!”\n\nKavga Yorgan İçinmiş\n\nBir gece Hoca'nın kapısının önünde büyük bir gürültü kopmuş. Hoca yorganına sarınıp ne olduğuna bakmaya çıkmış. Kalabalığın içinden biri yorganı kapıp kaçmış. Hoca eve dönünce karısı sormuş: “Efendi, kavga ne içinmiş?” Hoca iç çekmiş: “Hanım, kavga bizim yorgan içinmiş. Yorgan gitti, kavga da bitti.”\n\nParayı Veren Düdüğü Çalar\n\nHoca bir gün pazara gidecekmiş. Köyün çocukları etrafını sarmış, her biri bir düdük ısmarlamış ama hiçbiri para vermemiş. Sadece bir çocuk elindeki parayı uzatmış: “Hocam, bana da bir düdük al.” Akşam Hoca dönmüş, tek bir düdük çıkarıp o çocuğa vermiş. Ötekiler bağrışmış: “Bizimkiler nerede?” Hoca gülmüş: “Parayı veren düdüğü çalar!”" };
  const DEF_CFG = { mode: 'seq', box: 1, prizes: '', rank: true, stop: true, skip: 25, done: 8, wpp: 40, starC: 99, block: '', book: 'demo', lg: false, lgN: 30, lgP: 'rot', lgName: '', lgSpon: '', lgLogo: '', lgPzW: '', lgPzM: '', lgPzY: '', kasa: false, goals: '', sup: true, c5: 5, turboC: 299, pageC: 999 };
  let CFG = Object.assign({}, DEF_CFG, live ? store.get('livecfg', {}) : {});
  try { const c = QS.get('cfg'); if (c && live) CFG = Object.assign({}, DEF_CFG, JSON.parse(decodeURIComponent(escape(atob(c.replace(/ /g, '+')))))); } catch (e) { }
@@ -631,6 +633,7 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
   banner(''); onLoaded && onLoaded();
  });
  const loadDemo = () => { const D = DEMO[lang] || DEMO.en; loadBook(D.title, D.author, D.text, true); CFG.book = 'demo'; onLoaded && onLoaded(); };
+ const loadHoca = () => { loadBook(HOCA.title, HOCA.author, HOCA.text, true, 'hoca'); CFG.book = 'hoca'; onLoaded && onLoaded(); };
  function loadStored() { const b = store.get('book', null); return b && b.text ? loadBook(b.title, b.author, b.text, true, b.id) : false; }
 
  /* ---------- banner (small notice at the top of the page) ---------- */
@@ -845,7 +848,7 @@ ${CFG.rank && !CFG.lg ? `<div class="w"><small>${esc(LVR.legRank)}</small>${tops
 <div class="note"></div>
 <h5>${esc(LVR.bookH)}</h5>
 <div style="padding:8px;border-radius:10px;background:#151c30"><div style="color:#8e99b8;font-size:11.5px">${esc(LVR.cur)}</div><b data-b="cur" style="display:block;margin-top:2px"></b>
-<div class="lv-row" style="flex-wrap:wrap;margin-top:8px"><button class="lv-btn" data-s="file">📂 ${esc(L.upload)}</button><button class="lv-btn g" data-s="demo">📖 ${esc(L.demo)}</button><button class="lv-btn g" data-s="paste">📋 ${esc(L.paste)}</button></div>
+<div class="lv-row" style="flex-wrap:wrap;margin-top:8px"><button class="lv-btn" data-s="file">📂 ${esc(L.upload)}</button><button class="lv-btn g" data-s="demo">📖 ${esc(L.demo)}</button>${lang === 'tr' ? '<button class="lv-btn g" data-s="hoca">📚 Nasreddin Hoca</button>' : ''}<button class="lv-btn g" data-s="paste">📋 ${esc(L.paste)}</button></div>
 <div data-pp hidden style="margin-top:6px"><textarea rows="5" placeholder="${esc(L.pastePh)}" style="width:100%;box-sizing:border-box;padding:7px;border-radius:8px;border:1px solid #2a3555;background:#0e1628;color:#eef1f8;font:600 12.5px system-ui,sans-serif"></textarea><button class="lv-btn" data-s="pasteok" style="margin-top:4px">${esc(L.load)}</button></div>
 <div class="lv-row"><label>${esc(LVR.jump)}</label><input type="number" min="1" data-k="jump" style="width:70px"><span data-b="tot" style="color:#8e99b8"></span><button class="lv-btn g" data-s="go">→</button></div>
 <div class="lv-row"><button class="lv-btn g" data-s="prev">◀ ${esc(L.prev)}</button><button class="lv-btn" data-s="next">${esc(L.next)} ▶</button></div>
@@ -921,6 +924,7 @@ ${[['lgPzW', LVR.pzW], ['lgPzM', LVR.pzM], ['lgPzY', LVR.pzY]].map(([k, t]) => `
    if (s === 'lgrs') { lgFile.click(); return; }
    if (s === 'lgreset') { if (b.dataset.sure) { lgReset(); b.textContent = LVR.reset; delete b.dataset.sure; } else { b.dataset.sure = '1'; b.textContent = LVR.resetQ; setTimeout(() => { if (b.dataset.sure) { delete b.dataset.sure; b.textContent = LVR.reset; } }, 4000); } return; }
    if (s === 'demo') { loadDemo(); return; }
+   if (s === 'hoca') { loadHoca(); store.set('livecfg', CFG); obsUrl(); renderPanelBook(); return; }
    if (s === 'paste') { pn.querySelector('[data-pp]').hidden = false; return; }
    if (s === 'pasteok') { const t = pn.querySelector('[data-pp] textarea').value; if (loadBook((t.trim().split('\n')[0] || '—').slice(0, 60), '', t)) { pn.querySelector('[data-pp]').hidden = true; onLoaded(); } return; }
    if (s === 'go') { openSection((+pn.querySelector('[data-k=jump]').value || 1) - 1); renderPanelBook(); return; }
@@ -1362,6 +1366,7 @@ ${KINDS.map(k => `<div class="lv-src" data-row="${k}" style="flex-wrap:wrap"><sp
   if (KINDS.includes(srcWant)) srcStart(srcWant);
   if (clean && QS.get('phone')) phoneMode();
   if (CFG.book === 'local') { if (!loadStored()) { loadDemo(); if (clean) loaderCard(); } }
+  else if (CFG.book === 'hoca') loadHoca();
   else loadDemo();
   renderLegend(); renderPanelBook(); renderLg(); renderKasa(true); resize();
   if (!clean) {

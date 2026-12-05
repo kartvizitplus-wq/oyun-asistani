@@ -202,3 +202,6 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 - "📱 Start on this phone" opens the stream view in the same tab (`&phone=1`): keeps the screen awake (Wake Lock) and goes full screen on the first tap.
 - Fix: the connect button label in the source list now targets the right button.
 - Page text: one LIVE bullet in 5 languages about phone streaming.
+
+## 2026-12-05 · Chat Reads LIVE: built-in Turkish book (Nasreddin Hoca)
+- Additive. Panel button "📚 Nasreddin Hoca" (Turkish UI) and `cfg.book = 'hoca'` load ten classic Nasreddin Hoca tales retold in our own words (folk tradition, no copyrighted text). Progress is remembered per book.
