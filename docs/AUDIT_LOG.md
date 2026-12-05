@@ -194,3 +194,11 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 - Gift goal bar ("kasa"): gifts fill a shared bar; each goal unlocks a promise the streamer writes (e.g. read in a whisper); `[box 3]` drops hidden boxes. 3/5-minute countdown buttons; reaching the goal in time adds 3 boxes. Reset button. Saved only with a real connection.
 - Supporters strip: top 3 gifters of this stream by name (thanks only). Big gifts show a 4-second centre card with sound.
 - Policy: gifts still give no league points; nothing is paid out or raffled; panel text tells streamers not to promise money, coins or gifts in return.
+
+## 2026-12-05 · Chat Reads LIVE: phone streaming (TikTok without a computer)
+- Additive, game-only change. New source "📱 TikTok · from your phone (Euler Stream, beta)" next to "💻 TikTok · from a computer (TikFinity, beta)".
+- Creator enters their TikTok username and their own free Euler Stream key; the page connects to `wss://ws.eulerstream.com` directly from the phone. Key is stored only on that device (never sent to our servers); OBS link shows the key warning.
+- Handles Euler close codes: bad key (stop, message), not live yet (retry 15 s), too many connections (retry 30 s), 8-hour lifetime (reconnect). Gift streaks counted once at streak end.
+- "📱 Start on this phone" opens the stream view in the same tab (`&phone=1`): keeps the screen awake (Wake Lock) and goes full screen on the first tap.
+- Fix: the connect button label in the source list now targets the right button.
+- Page text: one LIVE bullet in 5 languages about phone streaming.

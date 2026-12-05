@@ -24,7 +24,8 @@
    "Küçük kelimeler (ve, bir, da…) istersen kendiliğinden açılır. Sohbet bir kelimede takılırsa belirlediğin süre sonunda kelime atlanır.",
    "Sayfa bitince birkaç saniye beklenir: sen o sayfayı sesli okursun, sonra sonraki sayfa kendiliğinden gelir. Sayfa başına kelime sayısını sen seçersin.",
    "Hediye ve bağışların etkisi sabittir ve ekranda yazar: her hediye sonraki 3 kelimeyi açar, 99 jeton ve üstü cümlenin geri kalanını açar. Gönderenin adı sayfanın altına “Bu sayfayı destekledi” diye yazılır. Şansa bağlı hiçbir şey yoktur.",
-   "TikTok'u ücretsiz TikFinity uygulamasıyla, Twitch'i sadece kanal adınla, YouTube Live'ı kendi ücretsiz API anahtarınla, Kick ve diğer platformları Social Stream Ninja ile bağlarsın."
+   "TikTok'u ücretsiz TikFinity uygulamasıyla, Twitch'i sadece kanal adınla, YouTube Live'ı kendi ücretsiz API anahtarınla, Kick ve diğer platformları Social Stream Ninja ile bağlarsın.",
+   "📱 Bilgisayarın yoksa telefondan da yayın yapabilirsin: panelde “TikTok · telefondan” seç, TikTok kullanıcı adını ve ücretsiz Euler Stream anahtarını gir, “Bu telefonda başlat”a bas ve TikTok'ta ekran paylaşımlı canlı yayın aç. Bilgisayarla yayın için TikFinity ve OBS / LIVE Studio yolu aynen duruyor."
   ],
   "liveN": "Yayın linkini OBS ya da LIVE Studio'ya 1080 × 1920 tarayıcı kaynağı olarak ekleyebilir ya da paneldeki “Yayın penceresini aç” düğmesiyle açılan pencereyi Pencere Yakalama ile yakalayabilirsin. Yüklediğin kitap senin tarayıcında kalır. Telif hakkı süren kitapların tamamını yayında gösterme; telifsiz kitaplar için Vikikaynak ve Project Gutenberg'e bakabilirsin. Türkiye'de yazarın ölümünden 70 yıl sonra eser serbest kalır, ama çeviriler çevirmenin hakkıdır.",
   "liveC": "LIVE modunu aç",
@@ -95,7 +96,8 @@
    "Small words (and, the, of…) can open by themselves. If chat gets stuck on a word, it is skipped after the time you set.",
    "When a page is done the game waits a few seconds: you read the page aloud, then the next page comes by itself. You choose how many words a page has.",
    "Gifts and donations have fixed effects written on screen: every gift opens the next 3 words, 99 coins or more open the rest of the sentence, and the sender's name appears under the page as its supporter. Nothing is random.",
-   "Connect TikTok with the free TikFinity app, Twitch with just your channel name, YouTube Live with your own free API key, and Kick and other platforms with Social Stream Ninja."
+   "Connect TikTok with the free TikFinity app, Twitch with just your channel name, YouTube Live with your own free API key, and Kick and other platforms with Social Stream Ninja.",
+   "📱 No computer? Stream from your phone: pick “TikTok · from your phone” in the panel, enter your TikTok username and a free Euler Stream key, tap “Start on this phone” and start a screen-share LIVE in TikTok. Streaming from a computer with TikFinity and OBS / LIVE Studio works as before."
   ],
   "liveN": "Add the stream link to OBS or LIVE Studio as a 1080 × 1920 browser source, or press “Open stream window” in the panel and capture that window. The book you load stays in your browser. Please don't show the full text of copyrighted books on stream; Wikisource and Project Gutenberg have free public-domain books. Translations usually have their own copyright.",
   "liveC": "Open LIVE mode",
@@ -166,7 +168,8 @@
    "Las palabras cortas (y, el, de…) pueden abrirse solas. Si el chat se atasca en una palabra, se salta tras el tiempo que elijas.",
    "Al terminar una página el juego espera unos segundos: la lees en voz alta y la siguiente llega sola. Tú eliges cuántas palabras tiene cada página.",
    "Los regalos y donaciones tienen efectos fijos escritos en pantalla: cada regalo abre las 3 palabras siguientes, 99 monedas o más abren el resto de la frase y el nombre de quien envía aparece bajo la página como su apoyo. Nada es aleatorio.",
-   "Conecta TikTok con la app gratuita TikFinity, Twitch solo con el nombre de tu canal, YouTube Live con tu propia clave API gratuita, y Kick y otras plataformas con Social Stream Ninja."
+   "Conecta TikTok con la app gratuita TikFinity, Twitch solo con el nombre de tu canal, YouTube Live con tu propia clave API gratuita, y Kick y otras plataformas con Social Stream Ninja.",
+   "📱 ¿Sin ordenador? Transmite desde el móvil: elige «TikTok · desde tu móvil» en el panel, escribe tu usuario de TikTok y una clave gratis de Euler Stream, pulsa «Empezar en este móvil» e inicia un LIVE compartiendo pantalla en TikTok. Desde ordenador con TikFinity y OBS / LIVE Studio sigue igual."
   ],
   "liveN": "Añade el enlace a OBS o LIVE Studio como fuente de navegador de 1080 × 1920, o pulsa «Abrir ventana del directo» en el panel y captura esa ventana. El libro que cargas se queda en tu navegador. No muestres en directo el texto completo de libros con derechos de autor; Wikisource y Project Gutenberg tienen libros libres. Las traducciones suelen tener sus propios derechos.",
   "liveC": "Abrir modo LIVE",
@@ -237,7 +240,8 @@
    "Palavras curtas (e, o, de…) podem abrir sozinhas. Se o chat travar numa palavra, ela é pulada depois do tempo que você escolher.",
    "Ao terminar uma página o jogo espera alguns segundos: você lê a página em voz alta e a próxima vem sozinha. Você escolhe quantas palavras cada página tem.",
    "Presentes e doações têm efeitos fixos escritos na tela: todo presente abre as 3 próximas palavras, 99 moedas ou mais abrem o resto da frase e o nome de quem enviou aparece sob a página como apoio. Nada é aleatório.",
-   "Conecte o TikTok com o app grátis TikFinity, a Twitch só com o nome do canal, o YouTube Live com a sua própria chave de API grátis, e o Kick e outras plataformas com o Social Stream Ninja."
+   "Conecte o TikTok com o app grátis TikFinity, a Twitch só com o nome do canal, o YouTube Live com a sua própria chave de API grátis, e o Kick e outras plataformas com o Social Stream Ninja.",
+   "📱 Sem computador? Faça live pelo celular: escolha «TikTok · pelo celular» no painel, digite seu usuário do TikTok e uma chave grátis da Euler Stream, toque em «Começar neste celular» e inicie uma LIVE com tela compartilhada no TikTok. Pelo computador, com TikFinity e OBS / LIVE Studio, continua igual."
   ],
   "liveN": "Adicione o link no OBS ou LIVE Studio como fonte de navegador 1080 × 1920, ou aperte «Abrir janela da live» no painel e capture essa janela. O livro carregado fica no seu navegador. Não mostre na live o texto completo de livros com direitos autorais; Wikisource e Project Gutenberg têm livros livres. Traduções costumam ter direitos próprios.",
   "liveC": "Abrir modo LIVE",
@@ -308,7 +312,8 @@
    "Kata pendek (dan, di, yang…) bisa terbuka sendiri. Jika chat macet di satu kata, kata itu dilewati setelah waktu yang kamu tentukan.",
    "Setelah satu halaman selesai, game menunggu beberapa detik: kamu membacakan halaman itu, lalu halaman berikutnya datang sendiri. Jumlah kata per halaman kamu yang pilih.",
    "Hadiah dan donasi punya efek tetap yang tertulis di layar: tiap hadiah membuka 3 kata berikutnya, 99 koin atau lebih membuka sisa kalimat, dan nama pengirim tampil di bawah halaman sebagai pendukungnya. Tidak ada yang acak.",
-   "Hubungkan TikTok dengan aplikasi gratis TikFinity, Twitch cukup dengan nama channel, YouTube Live dengan kunci API gratismu sendiri, serta Kick dan platform lain dengan Social Stream Ninja."
+   "Hubungkan TikTok dengan aplikasi gratis TikFinity, Twitch cukup dengan nama channel, YouTube Live dengan kunci API gratismu sendiri, serta Kick dan platform lain dengan Social Stream Ninja.",
+   "📱 Tidak punya komputer? Siaran dari HP: pilih «TikTok · dari HP» di panel, isi username TikTok dan key gratis Euler Stream, ketuk «Mulai di HP ini» lalu mulai LIVE berbagi layar di TikTok. Siaran dari komputer dengan TikFinity dan OBS / LIVE Studio tetap sama."
   ],
   "liveN": "Tambahkan link siaran ke OBS atau LIVE Studio sebagai browser source 1080 × 1920, atau tekan “Buka jendela siaran” di panel dan tangkap jendela itu. Buku yang kamu muat tetap di browsermu. Jangan tampilkan seluruh teks buku berhak cipta di siaran; Wikisource dan Project Gutenberg punya buku domain publik gratis. Terjemahan biasanya punya hak cipta sendiri.",
   "liveC": "Buka mode LIVE",
