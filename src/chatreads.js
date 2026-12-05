@@ -571,7 +571,13 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
   host.classList.toggle('land', land);
   const u = land ? Math.min(W / 960, H / 540) : live ? Math.min(W / 540, H / 960) : clamp(Math.min(W / 640, H / 560), .72, 1.25);
   host.style.fontSize = (16 * u).toFixed(2) + 'px';
-  if (live) { const on = !!(CFG.lg && lv && lv.lg), fs = 16 * u, w = Math.max(11.4 * fs, .24 * W); host.style.paddingRight = on ? (w + 1.3 * fs).toFixed(1) + 'px' : ''; if (on) lv.lg.style.width = w.toFixed(1) + 'px'; }
+  if (live) {
+   // TikTok shows landscape streams as 16:9: on wider phones keep everything inside the centre 16:9 area
+   const px = land && W / H > 16 / 9 + .02 ? (W - H * 16 / 9) / 2 : 0, fs = 16 * u, on = !!(CFG.lg && lv && lv.lg), w = Math.max(11.4 * fs, .24 * (W - 2 * px));
+   host.style.paddingLeft = px ? (px + .8 * fs).toFixed(1) + 'px' : '';
+   host.style.paddingRight = on ? (w + 1.3 * fs + px).toFixed(1) + 'px' : px ? (px + .8 * fs).toFixed(1) + 'px' : '';
+   if (on) { lv.lg.style.width = w.toFixed(1) + 'px'; lv.lg.style.right = (px + .8 * fs).toFixed(1) + 'px'; }
+  }
   fit();
  }
  new ResizeObserver(resize).observe(host);
