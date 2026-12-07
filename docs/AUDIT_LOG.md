@@ -223,3 +223,4 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 ## 2026-12-07 — Chat Reads: AI host voice
 - Additive only. Optional, off by default (panel toggles): spoken welcome for viewers who join (grouped, at most one every 12 s), thank-you for gifts and follows by name, a short game explainer every N minutes, and a fixed answer to "how do I play?" comments (at most every 45 s).
 - Uses the device voice (speechSynthesis); never speaks over the page reading; names with profanity, links or long numbers are not read aloud (generic line instead). Join events added for Euler Stream (WebcastMemberMessage) and TikFinity (member).
+- 2026-12-07 follow-up: the host voice answers each viewer in the language they write in (Turkish, English, Spanish, Portuguese, Indonesian) when the device has a voice for it; otherwise the stream language.

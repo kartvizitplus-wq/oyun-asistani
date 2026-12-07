@@ -625,20 +625,33 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
   if (L2 < 2 || D > 3 || t.length > 22 || BAD.test(fold(t).replace(/ /g, '')) || BAD2.test(' ' + fold(t) + ' ')) return '';
   return t.replace(/\p{N}+$/u, '').trim() || '';
  }
+ // Which language a viewer writes in, so the host answers them in it (falls back to the stream's language)
+ function txtLang(t) {
+  t = ' ' + String(t || '').toLowerCase() + ' ';
+  if (/[ğış]|\b(nasıl|nasil|naber|selam|merhaba|slm|bu ne|ne yap|oyun|nedir|kitap|kelime|hoş|güzel|tamam|evet|hayır)\b/.test(t)) return 'tr';
+  if (/[ãõ]|\b(você|voce|olá|oi|obrigad|como joga|o que é|legal|tudo bem)\b/.test(t)) return 'pt';
+  if (/[ñ¿¡]|\b(hola|cómo|qué|como se juega|gracias|buenas|que es esto)\b/.test(t)) return 'es';
+  if (/\b(gimana|bagaimana|halo|apa ini|cara main|terima kasih|keren|bang|kak)\b/.test(t)) return 'id';
+  if (/\b(how|what|hello|hi|hey|play|the|is|this|you|thanks|cool|nice)\b/.test(t)) return 'en';
+  return '';
+ }
+ const VL = lg => Object.assign({}, LIVE_CR.en, LIVE_CR[lg] || LIVE_CR[lang]);
  const voxOn = () => live && TTS.ok && (CFG.vWel || CFG.vThx || CFG.vIntro || CFG.vFaq);
- function voxPush(pri, text, key) {
+ function voxPush(pri, text, key, lg) {
   if (!text) return;
-  if (key) { const o = VX.q.find(x => x.key === key); if (o) { o.text = text; return; } }
-  VX.q.push({ pri, text, key, t: st.time });
+  if (key) { const o = VX.q.find(x => x.key === key); if (o) { o.text = text; o.lg = lg; return; } }
+  VX.q.push({ pri, text, key, t: st.time, lg: lg || lang });
   VX.q.sort((a, b) => b.pri - a.pri || a.t - b.t);
   if (VX.q.length > 5) VX.q.length = 5; // drop the least important when it piles up
  }
- function voxSay(text) {
-  const vs = (() => { try { return speechSynthesis.getVoices().filter(v => String(v.lang || '').toLowerCase().replace('_', '-').startsWith(lang)); } catch (e) { return []; } })();
+ const voicesFor = lg => { try { return speechSynthesis.getVoices().filter(v => String(v.lang || '').toLowerCase().replace('_', '-').startsWith(lg)); } catch (e) { return []; } };
+ function voxSay(text, lg) {
+  lg = lg || lang;
+  const vs = voicesFor(lg);
   const v = vs.find(x => x.name === CFG.ttsVoice) || vs.find(x => /google|natural|neural|premium|enhanced/i.test(x.name)) || vs.find(x => x.localService) || vs[0];
-  if (!v && bookLang() !== lang) return false;
+  if (!v && bookLang() !== lg) return false;
   const u = new SpeechSynthesisUtterance(text), g = ++VX.gen;
-  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang;
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lg;
   u.rate = clamp((+CFG.ttsRate || 1) * 1.05, .6, 1.5); u.pitch = 1.08;
   const fin = () => { if (g !== VX.gen) return; VX.busy = false; VX.gap = 1.2; musDuck(false); };
   u.onend = fin; u.onerror = fin;
@@ -654,23 +667,28 @@ ${pz && tab !== 'champ' ? `<div class="pz">${esc(fmt(LVR.przLine, { p: pz }))}</
   if (VX.wel.length && VX.welT <= 0) {
    const W = VX.wel.splice(0), nm = W.map(u => sayName(u.name)).filter(Boolean);
    VX.welT = 12;
-   voxPush(2, nm.length === 0 ? LVR.sWelA : W.length === 1 ? fmt(LVR.sWel1, { u: nm[0] }) : fmt(LVR.sWelN, { u: nm[0], n: W.length - 1 }), 'wel');
+   const lg = W.length === 1 ? ulg(W[0]) : lang, T = VL(lg);
+   voxPush(2, nm.length === 0 ? T.sWelA : W.length === 1 ? fmt(T.sWel1, { u: nm[0] }) : fmt(T.sWelN, { u: nm[0], n: W.length - 1 }), 'wel', lg);
    if (W.length === 1 && banT <= 0) banner(fmt(LVR.bWel, { u: W[0].name }), '#2a5aa0', 2.5);
   }
   if (VX.busy || TTS.busy || st.phase === 'speak' || VX.gap > 0 || !VX.q.length) return;
-  voxSay(VX.q.shift().text);
+  const it = VX.q.shift(); voxSay(it.text, it.lg);
  }
+ const ulg = u => (u && u.lng && voicesFor(u.lng).length ? u.lng : lang);
  function voxJoin(u) { if (!voxOn() || !CFG.vWel || u.wel) return; u.wel = 1; if (VX.wel.length < 30) VX.wel.push(u); }
- function voxFollow(u) { if (!voxOn() || !CFG.vThx || u.fol) return; u.fol = 1; const n = sayName(u.name); voxPush(3, n ? fmt(LVR.sFol, { u: n }) : LVR.sFolA, 'f:' + u.id); }
+ function voxFollow(u) { if (!voxOn() || !CFG.vThx || u.fol) return; u.fol = 1; const n = sayName(u.name), lg = ulg(u), T = VL(lg); voxPush(3, n ? fmt(T.sFol, { u: n }) : T.sFolA, 'f:' + u.id, lg); }
  function voxGift(u, gift, rep) {
   if (!voxOn() || !CFG.vThx) return;
   const n = sayName(u.name), g = String(gift || '').replace(/[^\p{L}\p{N} ]/gu, '').trim() || 'gift', x = (+rep || 1) > 1 ? rep + ' ' + g + (/s$/i.test(g) ? '' : 's') : g;
-  voxPush(4, n ? fmt(LVR.sThx, { u: n, g: x }) : fmt(LVR.sThxA, { g: x }), 'g:' + u.id);
+  const lg = ulg(u), T = VL(lg);
+  voxPush(4, n ? fmt(T.sThx, { u: n, g: x }) : fmt(T.sThxA, { g: x }), 'g:' + u.id, lg);
  }
  const FAQ_RE = /(how (do|to|does)|what (is|do|are) (this|we|i)|how play|wat is dis|\bhow\b.*\?|nasıl|nasil|ne yap|bu ne|ne oluyor|cómo|como (se )?(juega|joga)|qué es esto|o que é|bagaimana|cara main|gimana)/i;
  function voxComment(u, text) {
   if (!voxOn()) return;
-  if (CFG.vFaq && VX.faqT <= 0 && FAQ_RE.test(String(text || ''))) { VX.faqT = 45; voxPush(3, LVR.sFaq, 'faq'); return; }
+  const tl = txtLang(text); if (tl) u.lng = tl;
+  VX.faqL = VX.faqL || {};
+  if (CFG.vFaq && FAQ_RE.test(String(text || ''))) { const lg = ulg(u); if (st.time >= (VX.faqL[lg] || 0)) { VX.faqL[lg] = st.time + 45; voxPush(3, VL(lg).sFaq, 'faq:' + lg, lg); } return; }
   if (CFG.vWel && !u.wel) voxJoin(u); // someone who was already here before we connected
  }
  function chip(s, t) {
