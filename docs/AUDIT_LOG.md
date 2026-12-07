@@ -219,3 +219,7 @@ LIVE: the streamer can hide 1–3 boxes per page (default 1, can be turned off).
 - LIVE: gift → action table by gift name (help: words / sentence / page / speed; harmless timed sabotage: scramble, lock 15 s, unlock, blur 10 s, mirror 10 s; any other text = a dare card for the streamer). Shown on stream under the league. Effects are fixed; no money, coins, prizes or chance. Unmapped gifts keep the coin ladder.
 - League: 💎 Supporters view (this stream / this week), recognition only, stored per day like the reader league. Optional toggle so gift-opened words also give reader points (off by default, with a warning when prizes are given).
 - Books: The Adventures of Sherlock Holmes and Alice's Adventures in Wonderland (Project Gutenberg #1661 and #11, public domain) as /books/*.json with lang "en"; buttons in every UI language.
+
+## 2026-12-07 — Chat Reads: AI host voice
+- Additive only. Optional, off by default (panel toggles): spoken welcome for viewers who join (grouped, at most one every 12 s), thank-you for gifts and follows by name, a short game explainer every N minutes, and a fixed answer to "how do I play?" comments (at most every 45 s).
+- Uses the device voice (speechSynthesis); never speaks over the page reading; names with profanity, links or long numbers are not read aloud (generic line instead). Join events added for Euler Stream (WebcastMemberMessage) and TikFinity (member).
